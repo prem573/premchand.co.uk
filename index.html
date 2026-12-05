@@ -4,127 +4,184 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Prem Chand · Full-stack developer</title>
-  <meta name="description" content="Prem Chand is a full-stack developer building web apps, Java desktop tools, browser extensions, Android apps and serverless AWS services." />
+  <meta name="description" content="Prem Chand is a full-stack developer building remote-desktop tools, browser extensions, Android apps and serverless AWS services." />
   <meta property="og:title" content="Prem Chand · Full-stack developer" />
-  <meta property="og:description" content="Web apps, Java desktop tools, browser extensions, Android apps and serverless AWS services." />
+  <meta property="og:description" content="Remote-desktop tools, browser extensions, Android apps and serverless AWS services." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/103287748?v=4" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/103287748?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f1a;
-      --panel: #121828;
-      --panel-2: #182036;
-      --line: #232c47;
-      --text: #e6e9f2;
-      --muted: #97a0b8;
-      --accent: #7aa2f7;
-      --accent-2: #bb9af7;
-      --ok: #9ece6a;
+      --deep: #07080d;
+      --bg: #0b0d14;
+      --card: #11141c;
+      --raised: #1a1e28;
+      --line: rgba(238, 240, 245, 0.08);
+      --line-strong: rgba(238, 240, 245, 0.14);
+      --text: #eef0f5;
+      --text-2: #a3a9b8;
+      --muted: #7a8296;
+      --accent: #6cb6ff;
+      --live: #4cc38a;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(1200px 600px at 80% -10%, #1f2a4d 0%, transparent 60%), var(--bg);
+      font-family: Geist, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+    .mono { font-family: var(--mono); }
 
     nav {
       position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(10px);
-      background: rgba(11, 15, 26, 0.75);
+      background: rgba(11, 13, 20, 0.88);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    nav .brand { font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-    nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    nav .brand { color: var(--text); font-size: 16px; font-weight: 500; }
+    nav .brand:hover { text-decoration: none; }
+    nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    nav ul a { color: var(--text-2); font-size: 14px; transition: color 150ms var(--ease); }
     nav ul a:hover { color: var(--text); text-decoration: none; }
 
-    header { padding: 96px 0 72px; }
-    .hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-    .eyebrow { font-family: "JetBrains Mono", monospace; color: var(--ok); font-size: 14px; }
-    h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin: 12px 0 18px; }
-    h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 620px; }
-    .avatar { width: 180px; height: 180px; border-radius: 50%; border: 3px solid var(--line); box-shadow: 0 0 0 8px rgba(122, 162, 247, 0.08); }
-    .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    header { padding: 96px 0; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+    h1 { font-size: 56px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; margin: 0 0 24px; }
+    .lead { font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 36rem; margin: 0; }
+    .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 15px;
-      border: 1px solid var(--line); color: var(--text); background: var(--panel);
+      display: inline-flex; align-items: center; height: 44px; padding: 0 20px;
+      border-radius: 10px; font-size: 15px; font-weight: 500;
+      border: 1px solid var(--line-strong); color: var(--text); background: var(--raised);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
     }
-    .btn:hover { text-decoration: none; border-color: var(--accent); }
-    .btn.primary { background: var(--accent); color: #0b0f1a; border-color: var(--accent); }
+    .btn:hover { text-decoration: none; border-color: rgba(238, 240, 245, 0.24); }
+    .btn:active { transform: scale(0.98); }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+    .btn.primary:hover { background: #ffffff; }
 
-    section { scroll-margin-top: 60px; padding: 64px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 8px; }
-    .sub { color: var(--muted); margin: 0 0 32px; }
+    /* Session console: a preview of UltraViewer Java */
+    .console { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .console-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid var(--line);
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+    }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); flex: none; }
+    .console-body { padding: 16px; display: grid; gap: 16px; }
+    .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .readout div { background: var(--raised); border-radius: 8px; padding: 12px; }
+    .readout dt { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .readout dd { margin: 0; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+    .readout dd.key { color: var(--accent); }
+    .screen {
+      display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px;
+      padding: 8px; background: var(--deep); border-radius: 8px; aspect-ratio: 16 / 9;
+    }
+    .screen span { background: #141824; border-radius: 2px; }
+    .screen span.dirty { background: var(--accent); opacity: 0.85; }
+    .screen span.dirty.soft { opacity: 0.4; }
+    .console-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .console-foot button {
+      font: 500 12px var(--mono); color: var(--text-2); background: transparent;
+      border: 1px solid var(--line-strong); border-radius: 6px; height: 28px; padding: 0 12px; cursor: default;
+    }
+    .caption { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
-    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .fact b { display: block; font-size: 26px; letter-spacing: -0.02em; }
-    .fact span { color: var(--muted); font-size: 14px; }
+    section { scroll-margin-top: 56px; padding: 80px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 12px; }
+    .sub { color: var(--text-2); margin: 0 0 32px; max-width: 40rem; font-size: 16px; line-height: 26px; }
 
-    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .skill-group { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .skill-group h3 { margin: 0 0 14px; font-size: 15px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); }
+    .about { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 32px; align-items: start; }
+    .avatar { width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--line-strong); }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); }
+    .facts div { padding: 16px 16px 0 0; }
+    .facts dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .facts dd { margin: 0; font-size: 15px; color: var(--text); }
 
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .skills h3 { margin: 0 0 12px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 13px; line-height: 20px; padding: 4px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); color: var(--text); }
+
+    .filters { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 24px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; width: fit-content; max-width: 100%; }
     .filters button {
-      font: inherit; font-size: 14px; color: var(--muted); cursor: pointer;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+      font: inherit; font-size: 14px; color: var(--text-2); cursor: pointer;
+      background: transparent; border: 1px solid transparent; border-radius: 8px; height: 32px; padding: 0 12px;
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
     }
-    .filters button[aria-pressed="true"] { color: #0b0f1a; background: var(--accent); border-color: var(--accent); }
+    .filters button:hover { color: var(--text); }
+    .filters button[aria-pressed="true"] { color: var(--text); background: var(--raised); border-color: var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
 
-    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .card {
       display: flex; flex-direction: column;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+      transition: border-color 150ms var(--ease);
     }
-    .card:hover { transform: translateY(-3px); border-color: #34406a; }
+    .card:hover { border-color: var(--line-strong); }
     .card[hidden] { display: none; }
-    .card .tag { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent-2); }
-    .card h3 { margin: 6px 0 8px; font-size: 20px; letter-spacing: -0.01em; }
-    .card p { color: var(--muted); margin: 0 0 16px; font-size: 15px; flex: 1; }
-    .card .chips { margin-bottom: 16px; }
-    .card .links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
-    .card .private { color: var(--muted); font-weight: 500; }
+    .card .kind { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .card h3 { margin: 8px 0; font-size: 18px; font-weight: 500; }
+    .card p { color: var(--text-2); margin: 0 0 16px; font-size: 14px; line-height: 22px; flex: 1; }
+    .card .stack { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .card .links { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 500; padding-top: 16px; border-top: 1px solid var(--line); }
+    .card .links .live { display: inline-flex; align-items: center; gap: 8px; }
+    .card .private { color: var(--muted); font-weight: 400; }
 
-    .stats { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .stats { display: flex; gap: 16px; flex-wrap: wrap; }
     .stats img { max-width: 100%; height: 170px; }
 
-    footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--text-2); }
 
-    @media (max-width: 720px) {
-      nav ul { display: none; }
-      .hero { grid-template-columns: 1fr; }
-      .avatar { width: 120px; height: 120px; order: -1; }
-      header { padding: 56px 0 40px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 20px; }
+      nav ul { gap: 16px; }
+      nav ul li.wide { display: none; }
+      header { padding: 48px 0 64px; }
+      h1 { font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; }
+      .lead { font-size: 17px; line-height: 26px; }
+      section { padding: 64px 0; }
+      h2 { font-size: 28px; }
+      .about { grid-template-columns: 1fr; gap: 20px; }
+      .avatar { width: 72px; height: 72px; }
+      .readout { grid-template-columns: 1fr 1fr; }
+      .readout div:nth-child(3) { display: none; }
+      .projects { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <nav>
+  <nav aria-label="Main">
     <div class="wrap">
-      <a class="brand" href="#">prem<span style="color:var(--accent)">chand</span></a>
+      <a class="brand" href="#">Prem Chand</a>
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li class="wide"><a href="#about">About</a></li>
+        <li class="wide"><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#stats">Stats</a></li>
+        <li class="wide"><a href="#stats">Stats</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -133,27 +190,52 @@
   <header>
     <div class="wrap hero">
       <div>
-        <div class="eyebrow">// full-stack developer · India</div>
-        <h1>Hi, I'm <span class="grad">Prem Chand</span>.<br />I build things for the web and beyond.</h1>
-        <p class="lead">Web apps, Java desktop tools, browser extensions, Android apps and serverless AWS back ends, from the UI down to the wire protocol.</p>
+        <h1>I build remote-desktop tools, browser extensions and cloud apps</h1>
+        <p class="lead">Full-stack developer from India, working in Java and TypeScript from the wire protocol up to the interface. Building for the web since 2022.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">View projects</a>
           <a class="btn" href="https://github.com/prem573">GitHub</a>
         </div>
       </div>
-      <img class="avatar" src="https://avatars.githubusercontent.com/u/103287748?v=4" alt="Prem Chand" />
+
+      <figure style="margin:0">
+        <div class="console" aria-label="Preview of an UltraViewer Java remote session">
+          <div class="console-head">
+            <span>ultraviewer · session</span>
+            <span class="status"><span class="dot" aria-hidden="true"></span>Connected</span>
+          </div>
+          <div class="console-body">
+            <dl class="readout" style="margin:0">
+              <div><dt>Partner ID</dt><dd class="key">482 913 076</dd></div>
+              <div><dt>Transport</dt><dd>TLS 1.3</dd></div>
+              <div><dt>Auth</dt><dd>HMAC-SHA256</dd></div>
+            </dl>
+            <div class="screen" id="screen" aria-hidden="true"></div>
+            <div class="console-foot">
+              <span>18 of 135 tiles changed · 128×128</span>
+              <button type="button" tabindex="-1">Disconnect</button>
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption">UltraViewer Java sends only the screen tiles that changed since the last frame</figcaption>
+      </figure>
     </div>
   </header>
 
   <section id="about">
     <div class="wrap">
       <h2>About</h2>
-      <p class="sub">I've been building for the web since 2022, with a focus on full-stack development and UI/UX. These days I work across the stack: Next.js front ends, Java and Electron desktop apps, Chrome extensions, native Android, and AWS serverless back ends. Lately I've been digging into real-time networking and security (TLS 1.3, WebSockets, remote-desktop protocols) and adding AI features with Amazon Rekognition, Claude Vision and other LLM providers.</p>
-      <div class="facts">
-        <div class="fact"><b>2022</b><span>Building for the web since</span></div>
-        <div class="fact"><b>9 languages</b><span>Java, TypeScript, JavaScript, Python, Kotlin, PHP and more</span></div>
-        <div class="fact"><b>Web · Desktop · Mobile</b><span>Next.js, JavaFX, Electron, Android, Expo</span></div>
-        <div class="fact"><b>Cloud</b><span>AWS Lambda, S3, DynamoDB, Cognito, Rekognition, Vercel</span></div>
+      <div class="about">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/103287748?v=4" alt="Prem Chand" />
+        <div>
+          <p class="sub">I've been building for the web since 2022, with a focus on full-stack development and UI/UX. These days I work across the stack: Next.js front ends, Java and Electron desktop apps, Chrome extensions, native Android, and AWS serverless back ends. Lately I've been digging into real-time networking and security (TLS 1.3, WebSockets, remote-desktop protocols) and adding AI features with Amazon Rekognition, Claude Vision and other LLM providers.</p>
+          <dl class="facts">
+            <div><dt>Building since</dt><dd>2022</dd></div>
+            <div><dt>Languages</dt><dd>Java, TypeScript, Python, Kotlin and 5 more</dd></div>
+            <div><dt>Platforms</dt><dd>Web, desktop and Android</dd></div>
+            <div><dt>Cloud</dt><dd>AWS serverless and Vercel</dd></div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -161,24 +243,24 @@
   <section id="skills">
     <div class="wrap">
       <h2>Skills</h2>
-      <p class="sub">Tools I use in my projects.</p>
+      <p class="sub">Tools I use in my projects</p>
       <div class="skills">
-        <div class="skill-group">
+        <div>
           <h3>Languages</h3>
-          <div class="chips">
-            <span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Kotlin</span><span class="chip">PHP</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">PowerShell</span>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Kotlin</span><span class="tag">PHP</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PowerShell</span>
           </div>
         </div>
-        <div class="skill-group">
+        <div>
           <h3>Frameworks</h3>
-          <div class="chips">
-            <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Node.js</span><span class="chip">Electron</span><span class="chip">JavaFX</span><span class="chip">Netty</span><span class="chip">Tailwind CSS</span><span class="chip">Prisma</span><span class="chip">Selenium</span>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Node.js</span><span class="tag">Electron</span><span class="tag">JavaFX</span><span class="tag">Netty</span><span class="tag">Tailwind CSS</span><span class="tag">Prisma</span><span class="tag">Selenium</span>
           </div>
         </div>
-        <div class="skill-group">
+        <div>
           <h3>Cloud, data and tools</h3>
-          <div class="chips">
-            <span class="chip">AWS SAM</span><span class="chip">Lambda</span><span class="chip">S3</span><span class="chip">DynamoDB</span><span class="chip">Cognito</span><span class="chip">Rekognition</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Vercel</span><span class="chip">Cloudflare</span><span class="chip">Maven</span><span class="chip">Chrome Extensions</span><span class="chip">WebSockets</span><span class="chip">Git</span>
+          <div class="tags">
+            <span class="tag">AWS SAM</span><span class="tag">Lambda</span><span class="tag">S3</span><span class="tag">DynamoDB</span><span class="tag">Cognito</span><span class="tag">Rekognition</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Vercel</span><span class="tag">Cloudflare</span><span class="tag">Maven</span><span class="tag">Chrome Extensions</span><span class="tag">WebSockets</span><span class="tag">Git</span>
           </div>
         </div>
       </div>
@@ -188,101 +270,101 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">A selection of what I've built. Projects marked "private repo" have closed source.</p>
+      <p class="sub">A selection of what I've built. A green dot means the project is live. Private repositories have no public source.</p>
       <div class="filters" role="group" aria-label="Filter projects">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="web" aria-pressed="false">Web</button>
         <button type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
         <button type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
-        <button type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; AI</button>
-        <button type="button" data-filter="tools" aria-pressed="false">Extensions &amp; tools</button>
+        <button type="button" data-filter="cloud" aria-pressed="false">Cloud and AI</button>
+        <button type="button" data-filter="tools" aria-pressed="false">Extensions and tools</button>
       </div>
       <div class="projects">
         <article class="card" data-cat="desktop">
-          <span class="tag">Remote desktop</span>
+          <span class="kind">Remote desktop</span>
           <h3>UltraViewer Java</h3>
           <p>Clean-room remote desktop app with 9-digit session IDs, 128×128 dirty-tile screen capture, file transfer, chat, clipboard sync and multi-monitor support. TLS 1.3 transport, HMAC-SHA256 challenge auth and a host consent dialog.</p>
-          <div class="chips"><span class="chip">Java 21</span><span class="chip">JavaFX</span><span class="chip">Netty</span><span class="chip">TLS 1.3</span><span class="chip">Maven</span></div>
+          <div class="stack">Java 21 · JavaFX · Netty · TLS 1.3 · Maven</div>
           <div class="links"><a href="https://github.com/prem573/ultraveiwer-java">Source</a></div>
         </article>
 
         <article class="card" data-cat="tools">
-          <span class="tag">Browser extension</span>
+          <span class="kind">Browser extension</span>
           <h3>UltraViewer Browser Extension</h3>
           <p>The same remote-support workflow inside the browser: host and viewer extensions, a native helper that bridges to the OS, and a WebSocket relay.</p>
-          <div class="chips"><span class="chip">JavaScript</span><span class="chip">Chrome Extensions</span><span class="chip">Native Messaging</span><span class="chip">WebSockets</span></div>
+          <div class="stack">JavaScript · Chrome Extensions · Native Messaging · WebSockets</div>
           <div class="links"><a href="https://github.com/prem573/ultraviewer-browser-extension">Source</a></div>
         </article>
 
         <article class="card" data-cat="desktop cloud">
-          <span class="tag">Desktop · AI</span>
+          <span class="kind">Desktop · AI</span>
           <h3>InsightPDF</h3>
           <p>Acrobat-style desktop PDF reader with tabbed workspaces, AI summaries and visual Q&amp;A for scanned pages, across Gemini, OpenAI, Claude, Ollama and NVIDIA NIM.</p>
-          <div class="chips"><span class="chip">Electron</span><span class="chip">PDF.js</span><span class="chip">JavaScript</span><span class="chip">LLMs</span></div>
+          <div class="stack">Electron · PDF.js · JavaScript · LLMs</div>
           <div class="links"><a href="https://github.com/prem573/InsightPDF">Source</a></div>
         </article>
 
         <article class="card" data-cat="cloud web">
-          <span class="tag">Serverless · AI</span>
+          <span class="kind">Serverless · AI</span>
           <h3>CloudPix AI</h3>
           <p>Private cloud photo library. Uploads go through S3 and SQS to Lambda workers that make WebP thumbnails, label photos with Rekognition, recognise well-known people, and make everything searchable by tag.</p>
-          <div class="chips"><span class="chip">Next.js</span><span class="chip">Python</span><span class="chip">AWS SAM</span><span class="chip">DynamoDB</span><span class="chip">Cognito</span><span class="chip">Rekognition</span></div>
-          <div class="links"><a href="https://cloudpix-gallery-glow.lovable.app">Live demo</a><span class="private">Private repo</span></div>
+          <div class="stack">Next.js · Python · AWS SAM · DynamoDB · Cognito · Rekognition</div>
+          <div class="links"><a class="live" href="https://cloudpix-gallery-glow.lovable.app"><span class="dot" aria-hidden="true"></span>Live demo</a><span class="private">Private repo</span></div>
         </article>
 
         <article class="card" data-cat="web cloud">
-          <span class="tag">Web app</span>
+          <span class="kind">Web app</span>
           <h3>Expenses</h3>
           <p>Split bills with flatmates in any currency: equal, exact, percentage, share and itemised splits, a simplified settle-up algorithm, recurring expenses and AI receipt scanning.</p>
-          <div class="chips"><span class="chip">Next.js</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Claude Vision</span></div>
-          <div class="links"><a href="https://expenses.premchand.co.uk">Live</a><span class="private">Private repo</span></div>
+          <div class="stack">Next.js · Prisma · PostgreSQL · Claude Vision</div>
+          <div class="links"><a class="live" href="https://expenses.premchand.co.uk"><span class="dot" aria-hidden="true"></span>Live</a><span class="private">Private repo</span></div>
         </article>
 
         <article class="card" data-cat="web">
-          <span class="tag">Web app</span>
+          <span class="kind">Web app</span>
           <h3>RGUKT SKLM Virtual Tour</h3>
           <p>Interactive campus guide for RGUKT Srikakulam with a clickable SVG map, 360° panorama tour, department profiles and an admissions helper.</p>
-          <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Pannellum</span></div>
-          <div class="links"><a href="https://virtual-tour-lake.vercel.app">Live</a><span class="private">Private repo</span></div>
+          <div class="stack">Next.js · TypeScript · Pannellum</div>
+          <div class="links"><a class="live" href="https://virtual-tour-lake.vercel.app"><span class="dot" aria-hidden="true"></span>Live</a><span class="private">Private repo</span></div>
         </article>
 
         <article class="card" data-cat="mobile">
-          <span class="tag">Android</span>
+          <span class="kind">Android</span>
           <h3>Road Track Survey</h3>
           <p>Native Android road-survey recorder with project metadata, real-time video encoding and GPS chainage tracking, built and released through CI.</p>
-          <div class="chips"><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">GitHub Actions</span></div>
+          <div class="stack">Kotlin · Android · GitHub Actions</div>
           <div class="links"><span class="private">Private repo</span></div>
         </article>
 
         <article class="card" data-cat="mobile">
-          <span class="tag">Android</span>
+          <span class="kind">Android</span>
           <h3>NCTX Bus</h3>
           <p>Unofficial Android app for Nottingham City Transport with a live bus map, timetables and account wallet, using live network data.</p>
-          <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span></div>
+          <div class="stack">React Native · Expo · TypeScript</div>
           <div class="links"><span class="private">Private repo</span></div>
         </article>
 
         <article class="card" data-cat="desktop">
-          <span class="tag">Desktop</span>
+          <span class="kind">Desktop</span>
           <h3>EPRMS</h3>
           <p>Enterprise project and resource management desktop app: projects, tasks, priorities, resource allocation and dependency workflows with JSON persistence.</p>
-          <div class="chips"><span class="chip">Java 17</span><span class="chip">JavaFX</span><span class="chip">Jackson</span></div>
+          <div class="stack">Java 17 · JavaFX · Jackson</div>
           <div class="links"><a href="https://github.com/prem573/JAVA-ASSIGNMENT">Source</a></div>
         </article>
 
         <article class="card" data-cat="tools">
-          <span class="tag">Automation</span>
+          <span class="kind">Automation</span>
           <h3>eSewa Punjab Automation</h3>
           <p>Reads rows from Excel, fills and submits portal forms with Selenium (including SweetAlert dialogs), and logs each result to CSV.</p>
-          <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">pandas</span></div>
+          <div class="stack">Python · Selenium · pandas</div>
           <div class="links"><a href="https://github.com/prem573/eseva-punjab-automation">Source</a></div>
         </article>
 
         <article class="card" data-cat="web tools">
-          <span class="tag">PHP</span>
+          <span class="kind">PHP</span>
           <h3>MySQL to Excel</h3>
           <p>PHP app that syncs MySQL tables to spreadsheets through the Google Sheets API.</p>
-          <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Google APIs</span></div>
+          <div class="stack">PHP · MySQL · Google APIs</div>
           <div class="links"><a href="https://github.com/prem573/sqltoexcel">Source</a></div>
         </article>
       </div>
@@ -292,7 +374,7 @@
   <section id="stats">
     <div class="wrap">
       <h2>GitHub stats</h2>
-      <p class="sub">Updated daily from my GitHub profile.</p>
+      <p class="sub">Updated daily from my GitHub profile</p>
       <div class="stats">
         <img src="https://raw.githubusercontent.com/prem573/prem573/main/profile/stats.svg" alt="GitHub stats" loading="lazy" />
         <img src="https://raw.githubusercontent.com/prem573/prem573/main/profile/top-langs.svg" alt="Top languages" loading="lazy" />
@@ -303,22 +385,32 @@
   <section id="contact">
     <div class="wrap">
       <h2>Get in touch</h2>
-      <p class="sub">The best way to reach me is through GitHub.</p>
-      <div class="cta" style="margin-top:0">
-        <a class="btn primary" href="https://github.com/prem573">github.com/prem573</a>
-      </div>
+      <p class="sub">The best way to reach me is through GitHub</p>
+      <a class="btn primary" href="https://github.com/prem573">github.com/prem573</a>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
       <span>© <span id="year"></span> Prem Chand</span>
-      <a href="#">Back to top ↑</a>
+      <a href="#">Back to top</a>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 15×9 tiles of 128px cover a 1920×1080 screen; mark a window-sized patch as changed.
+    const screen = document.getElementById("screen");
+    const dirty = new Set([33, 34, 35, 36, 48, 49, 50, 51, 63, 64, 65, 66, 78, 79, 80, 81]);
+    const soft = new Set([101, 117]);
+    for (let i = 0; i < 135; i++) {
+      const tile = document.createElement("span");
+      if (dirty.has(i)) tile.className = "dirty";
+      if (soft.has(i)) tile.className = "dirty soft";
+      screen.appendChild(tile);
+    }
+
     const buttons = document.querySelectorAll(".filters button");
     const cards = document.querySelectorAll(".card");
     buttons.forEach((btn) => {
