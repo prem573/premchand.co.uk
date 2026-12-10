@@ -163,7 +163,7 @@
       top: 0;
       height: 100vh;
       width: 100%;
-      overflow: hidden;
+      overflow: clip;
       perspective: 1200px;
       border-bottom: 1px solid var(--line);
     }
@@ -712,9 +712,15 @@
     svg.fut { display: block; width: 100%; height: auto; }
     .fut-curve {
       fill: none; stroke: rgba(241, 241, 236, 0.22); stroke-width: 1.3; stroke-dasharray: 4 5;
+      cursor: pointer;
+      pointer-events: stroke;
       transition: stroke 200ms var(--ease), stroke-width 200ms var(--ease);
     }
+    .fut-curve:hover { stroke: rgba(255, 245, 0, 0.7); stroke-width: 2.2; }
     .fut-curve.active { stroke: var(--y); stroke-width: 2.2; stroke-dasharray: none; }
+    .fut-curve-hit {
+      fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; pointer-events: stroke;
+    }
     .fut-target-dot { fill: var(--bg); stroke: rgba(241, 241, 236, 0.35); stroke-width: 1.6; transition: stroke 200ms var(--ease), fill 200ms var(--ease); }
     .fut-target-dot.active { fill: var(--y); stroke: var(--y); }
     .fut-target-label { font-family: var(--mono); font-size: 11px; fill: var(--dim); cursor: pointer; transition: fill 200ms var(--ease); }
@@ -1259,10 +1265,15 @@
             <text x="520" y="156" text-anchor="middle" class="git-branch-tag">Nottingham</text>
 
             <path class="fut-curve" data-topic="A job or a role" d="M 700 98 C 790 98, 830 24, 935 24" />
+            <path class="fut-curve-hit" data-topic="A job or a role" d="M 700 98 C 790 98, 830 24, 935 24" />
             <path class="fut-curve" data-topic="A product to build" d="M 700 98 C 790 98, 835 61, 935 61" />
+            <path class="fut-curve-hit" data-topic="A product to build" d="M 700 98 C 790 98, 835 61, 935 61" />
             <path class="fut-curve" data-topic="A question about a project" d="M 700 98 C 800 98, 845 98, 935 98" />
+            <path class="fut-curve-hit" data-topic="A question about a project" d="M 700 98 C 800 98, 845 98, 935 98" />
             <path class="fut-curve" data-topic="Just saying hi" d="M 700 98 C 790 98, 835 135, 935 135" />
+            <path class="fut-curve-hit" data-topic="Just saying hi" d="M 700 98 C 790 98, 835 135, 935 135" />
             <path class="fut-curve" data-topic="Something else" d="M 700 98 C 790 98, 830 172, 935 172" />
+            <path class="fut-curve-hit" data-topic="Something else" d="M 700 98 C 790 98, 830 172, 935 172" />
 
             <text x="700" y="28" text-anchor="middle" style="font-family:var(--sans);font-size:15px;font-weight:800;fill:#fff500;">Now</text>
             <line x1="700" y1="36" x2="700" y2="85" stroke="#fff500" stroke-opacity="0.45" stroke-dasharray="2 4" />
@@ -1511,22 +1522,40 @@
       gitNodes.forEach((n) => n.classList.toggle("is-active", Number(n.dataset.stop) === idx));
       commitGroups.forEach((g) => g.classList.toggle("is-active", Number(g.dataset.stop) === idx));
 
+      const isDesktop = window.innerWidth > 860;
       if (idx === 0) {
         heroOverlay.classList.remove("is-hidden");
+        heroOverlay.inert = false;
         stageCard.classList.remove("is-visible");
+        stageCard.inert = isDesktop;
         document.getElementById("stage-hud").classList.remove("is-right");
         hudCmd.textContent = "git log --graph --oneline";
         hudHint.textContent = "scroll to fly through · click any node";
       } else {
         heroOverlay.classList.add("is-hidden");
+        heroOverlay.inert = isDesktop;
         renderCard(idx);
         stageCard.classList.add("is-visible");
+        stageCard.inert = false;
         document.getElementById("stage-hud").classList.add("is-right");
         const s = stops[idx];
         hudCmd.textContent = `git checkout ${s.hash}  # ${s.branch}`;
         hudHint.textContent = `stop 0${idx} / 07 · ← / → or scroll`;
       }
     }
+
+    function syncInertState() {
+      const isDesktop = window.innerWidth > 860;
+      if (!isDesktop) {
+        heroOverlay.inert = false;
+        stageCard.inert = false;
+      } else {
+        heroOverlay.inert = currentStop > 0;
+        stageCard.inert = currentStop <= 0;
+      }
+    }
+    window.addEventListener("resize", syncInertState);
+    syncInertState();
 
     function computeCameraTargets() {
       const vw = sticky.clientWidth || window.innerWidth;
@@ -1582,13 +1611,13 @@
     }
 
     function scrollToStop(idx) {
-      const clamped = Math.max(0, Math.min(7, idx));
       if (window.innerWidth <= 860) {
-        mobileStop = clamped === 0 ? 7 : clamped;
+        mobileStop = idx < 1 ? 7 : idx > 7 ? 1 : idx;
         renderCard(mobileStop);
         gitNodes.forEach((n) => n.classList.toggle("is-active", Number(n.dataset.stop) === mobileStop));
         return;
       }
+      const clamped = Math.max(0, Math.min(7, idx));
       const vh = window.innerHeight;
       const maxScroll = Math.max(1, runway.offsetHeight - vh);
       const top = runway.offsetTop + (clamped / 7) * maxScroll;
@@ -1765,6 +1794,7 @@
     const topicBtns = document.querySelectorAll("#topic-buttons button");
     const subjInput = document.getElementById("f-subj");
     const futCurves = document.querySelectorAll(".fut-curve");
+    const futCurveHits = document.querySelectorAll(".fut-curve-hit");
     const futTargets = document.querySelectorAll(".fut-target");
 
     function selectTopic(topic) {
@@ -1778,19 +1808,27 @@
       });
     }
     topicBtns.forEach((b) => b.addEventListener("click", () => selectTopic(b.dataset.t)));
+    futCurves.forEach((c) => c.addEventListener("click", () => selectTopic(c.dataset.topic)));
+    futCurveHits.forEach((c) => c.addEventListener("click", () => selectTopic(c.dataset.topic)));
     futTargets.forEach((g) => g.addEventListener("click", () => selectTopic(g.dataset.topic)));
 
     const form = document.getElementById("contact-form");
     const statusEl = document.getElementById("f-status");
+    const emailEl = document.getElementById("f-email");
     const msgEl = document.getElementById("f-msg");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("f-name").value.trim();
-      const email = document.getElementById("f-email").value.trim();
+      const email = emailEl.value.trim();
       const topic = subjInput.value || "Hello from premchand.co.uk";
       const msg = msgEl.value.trim();
       if (!name || !email || !msg) {
         statusEl.textContent = "Please fill in your name, email and message.";
+        return;
+      }
+      if (!emailEl.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        statusEl.textContent = "Please enter a valid email address.";
+        emailEl.focus();
         return;
       }
       const subject = encodeURIComponent(`[${topic}] from ${name}`);
@@ -1805,15 +1843,22 @@
     // Header pill nav scroll-spy
     const navSections = ["journey", "posts", "now", "projects", "contact"].map((id) => document.getElementById(id));
     const navLinks = document.querySelectorAll("nav.pill-nav a");
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const idx = navSections.indexOf(entry.target);
-          if (idx >= 0) navLinks.forEach((a, i) => a.classList.toggle("active", i === idx));
-        }
-      });
-    }, { rootMargin: "-25% 0px -60% 0px" });
-    navSections.forEach((s) => s && navObserver.observe(s));
+    function updateNavSpy() {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      let activeIdx = 0;
+      if (atBottom) {
+        activeIdx = navSections.length - 1;
+      } else {
+        const probe = window.innerHeight * 0.35;
+        navSections.forEach((sec, i) => {
+          if (sec && sec.getBoundingClientRect().top <= probe) activeIdx = i;
+        });
+      }
+      navLinks.forEach((a, i) => a.classList.toggle("active", i === activeIdx));
+    }
+    window.addEventListener("scroll", updateNavSpy, { passive: true });
+    window.addEventListener("resize", updateNavSpy);
+    updateNavSpy();
   </script>
 </body>
 </html>
